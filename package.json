@@ -1,0 +1,23 @@
+{
+  "name": "iungo-k6-performance",
+  "version": "1.0.0",
+  "description": "K6 Performance Tests Architecture",
+  "type": "module",
+  "scripts": {
+    "test:smoke": "k6 run tests/smoke-test.js",
+    "test:load": "k6 run tests/load-test.js",
+    "test:stress": "k6 run tests/stress-test.js",
+    "test:kitchen": "k6 run tests/kitchen-test.js",
+    "update:ids": "node scripts/fetchOrderIds.js",
+    "create:drivers": "node scripts/createDrivers.js",
+    "create:orders": "node scripts/createThreeOrders.js",
+    "test:pipeline": "npm run test:load && npm run update:ids && k6 run tests/load-update-test.js"
+  },
+  "keywords": [
+    "k6",
+    "performance",
+    "load testing"
+  ],
+  "author": "Douglas Lemus",
+  "license": "ISC"
+}
